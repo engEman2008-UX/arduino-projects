@@ -31,3 +31,18 @@ A microcontroller sketch that turns an LED ON for 4 seconds and OFF for 3 second
 
 ## Notes
 - `delay()` pauses program execution for the specified duration in milliseconds, which is straightforward for timed blinking patterns.
+## Traffic Light Simulation (`traffic-light.ino`)
+
+Simulates a standard three-LED traffic light cycle using digital output pins and sequential delays.
+
+### Pin Connections
+| LED Color | Arduino Pin | Notes |
+| :--- | :--- | :--- |
+| Red LED (`redled`) | Digital Pin `11` | Configured as `OUTPUT` with a current-limiting resistor to `GND` |
+| Yellow LED (`yellowled`) | Digital Pin `10` | Configured as `OUTPUT` with a current-limiting resistor to `GND` |
+| Green LED (`greenled`) | Digital Pin `9` | Configured as `OUTPUT` with a current-limiting resistor to `GND` |
+
+### Cycle Timing
+1. **Green ON (`5000 ms` / 5s):** `greenled` is `HIGH`, while `yellowled` and `redled` are `LOW`.
+2. **Yellow ON (`2000 ms` / 2s):** `greenled` turns `LOW`, `yellowled` turns `HIGH`, and `redled` stays `LOW`.
+3. **Red ON (`5000 ms` / 5s):** `yellowled` turns `LOW` and `redled` turns `HIGH` before repeating the loop.
