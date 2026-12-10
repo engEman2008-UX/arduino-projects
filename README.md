@@ -46,11 +46,18 @@ Simulates a standard three-LED traffic light cycle using digital output pins and
 1. **Green ON (`5000 ms` / 5s):** `greenled` is `HIGH`, while `yellowled` and `redled` are `LOW`.
 2. **Yellow ON (`2000 ms` / 2s):** `greenled` turns `LOW`, `yellowled` turns `HIGH`, and `redled` stays `LOW`.
 3. **Red ON (`5000 ms` / 5s):** `yellowled` turns `LOW` and `redled` turns `HIGH` before repeating the loop.
-## Clap-Controlled LED (`clap-led.ino`)
+## Clap-Controlled LED (clap-led.ino)
 
-Toggles an LED state when two claps are detected within a `1000 ms` (1-second) window using a digital sound sensor module.
+Toggles an LED state when two claps are detected within a 1000 ms (1-second) window using a digital sound sensor module.
 
 ### Pin Connections
 | Component / Pin | Arduino Pin | Notes |
 | :--- | :--- | :--- |
+| Sound Sensor Digital Output | Digital Pin 2 | Configured as INPUT (soundSensorPin) |
+| LED Anode (+, longer leg) | Digital Pin 8 | Configured as OUTPUT (ledPin) with a current-limiting resistor to GND |
+
+### How It Works
+1. **First Clap (clapCount == 0):** When sensorValue == HIGH, records firstClapTime = millis(), sets clapCount = 1, and waits 150 ms to avoid immediate sound bounce.
+2. **Second Clap within < 1000 ms:** Toggles ledState (!ledState), updates the LED via digitalWrite(ledPin, ledState), resets clapCount = 0, and waits 500 ms before accepting new inputs.
+3. **Timeout (>= 1000 ms):** If no second clap occurs within 1 second, resets clapCount = 0.
 
