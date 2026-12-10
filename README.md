@@ -53,10 +53,4 @@ Toggles an LED state when two claps are detected within a `1000 ms` (1-second) w
 ### Pin Connections
 | Component / Pin | Arduino Pin | Notes |
 | :--- | :--- | :--- |
-| Sound Sensor Digital Output | Digital Pin `2` | Configured as `INPUT` (`soundSensorPin`)[cite: 13] |
-| LED Anode (+, longer leg) | Digital Pin `8` | Configured as `OUTPUT` (`ledPin`) with a current-limiting resistor to `GND`[cite: 13] |
 
-### How It Works
-1. **First Clap (`clapCount == 0`):** When `sensorValue == HIGH`, records `firstClapTime = millis()`, sets `clapCount = 1`, and waits `150 ms` to avoid immediate sound bounce[cite: 13].
-2. **Second Clap within `< 1000 ms`:** Toggles `ledState` (`!ledState`), updates the LED via `digitalWrite(ledPin, ledState)`, resets `clapCount = 0`, and waits `500 ms` before accepting new inputs[cite: 13].
-3. **Timeout (`>= 1000 ms`):** If no second clap occurs within 1 second, resets `clapCount = 0`[cite: 13].
