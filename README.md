@@ -1,2 +1,33 @@
 # arduino-projects
-ومض الليد بتوقيت مخصص باستخدام الأردوينو
+#LED Blink with Custom Timing (Arduino)
+
+A microcontroller sketch that turns an LED ON for 4 seconds and OFF for 3 seconds in a continuous loop using Digital Pin `13`.
+
+## Overview
+- **Output Pin:** Digital Pin `13` (`led = 13`), configured as `OUTPUT`.
+- **ON Duration:** `4000 ms` (4 seconds) via `digitalWrite(led, HIGH)` and `delay(4000)`.
+- **OFF Duration:** `3000 ms` (3 seconds) via `digitalWrite(led, LOW)` and `delay(3000)`.
+
+## Hardware Components
+- Arduino board (e.g., Arduino Uno, which also has a built-in LED connected to Pin `13` on many boards)
+- Optional external LED + current-limiting resistor (typically `220 Ω` or `330 Ω`)
+- Jumper wires and breadboard (if using an external LED)
+
+## Pin Connections
+| Component / Pin | Arduino Pin | Notes |
+| :--- | :--- | :--- |
+| Built-in LED | Digital Pin `13` | Available directly on many Arduino boards without external wiring |
+| External LED Anode (+, longer leg) | Digital Pin `13` | Through a current-limiting resistor (`led = 13`) |
+| External LED Cathode (-, shorter leg) | `GND` | Common ground |
+
+## How It Works
+1. `const int led = 13;` defines a constant integer for the LED pin number.
+2. `setup()` runs once and calls `pinMode(led, OUTPUT);` to set Pin `13` as an output.
+3. `loop()` runs repeatedly:
+   - `digitalWrite(led, HIGH);` turns the LED ON.
+   - `delay(4000);` waits for `4000 ms` (4 seconds).
+   - `digitalWrite(led, LOW);` turns the LED OFF.
+   - `delay(3000);` waits for `3000 ms` (3 seconds).
+
+## Notes
+- `delay()` pauses program execution for the specified duration in milliseconds, which is straightforward for timed blinking patterns.
